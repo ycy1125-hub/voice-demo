@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>双语个人声音克隆 v2 · 盲测对比试听</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f5f4ee, #111618);
+      --surface: light-dark(#fffefa, #182024);
+      --muted: light-dark(#eff1eb, #202a2f);
+      --border: light-dark(#d9ddd3, #2b3940);
+      --text: light-dark(#152b2e, #eef3f4);
+      --sub: light-dark(#4e676b, #9eb2b6);
+      --real-bg: light-dark(#daf0e4, #143528);
+      --best-bg: light-dark(#fef3d6, #392c12);
+      --accent: light-dark(#0f766e, #2dd4bf);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+      line-height: 1.6;
+    }
+    main { max-width: 1100px; margin: 0 auto; padding: 28px 4vw 64px; }
+    header { margin-bottom: 24px; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--accent); text-transform: uppercase; }
+    h1 { font-size: clamp(24px, 3.8vw, 38px); margin: 6px 0 10px; line-height: 1.2; }
+    .lead { color: var(--sub); margin: 0; max-width: 72ch; }
+    .feedback-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .feedback-box ul { margin: 6px 0 0; padding-left: 18px; color: var(--sub); }
+    .sec-title { font-size: 22px; margin: 34px 0 4px; }
+    .sec-desc { color: var(--sub); margin: 0 0 14px; font-size: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 14px 0;
+    }
+    .tag { font-size: 12px; font-weight: 600; color: var(--sub); letter-spacing: .05em; }
+    h3 { font-size: 18px; margin: 6px 0 14px; line-height: 1.45; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 12px;
+    }
+    .cell { background: var(--muted); border-radius: 12px; padding: 12px; }
+    .cell.real { background: var(--real-bg); }
+    .cell.best { background: var(--best-bg); }
+    .cap { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+    audio { width: 100%; height: 40px; display: block; }
+    .seq-btn {
+      margin-top: 12px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .seq-btn:hover { border-color: var(--accent); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">Qwen3-TTS 0.6B · Bilingual LoRA v2 · Anti-Overfitting Showcase</div>
+      <h1>中英双语声音克隆 v2 · 精选试听对比</h1>
+      <p class="lead">所有盲测句均未参与训练，响度已做统一对齐。点击下方任意音频单独播放，或点「按顺序连听对比」依次听完该组（播放新音频会自动暂停上一条）。</p>
+      <div class="feedback-box">
+        <strong>🎧 欢迎听完给我提建议（随便回我这 3 点就行）：</strong>
+        <ul>
+          <li><strong>像不像我本人</strong>（1～10 分）？有没有哪里听出“AI 味”或发平发慢？</li>
+          <li><strong>中文 v2（Epoch 6）</strong>的语气、节奏、停顿听着自然吗？</li>
+          <li><strong>英文 v2</strong> 你更喜欢轻快流畅的 <strong>Epoch 2</strong>，还是音色更贴近我原声的 <strong>Epoch 3</strong>？</li>
+        </ul>
+      </div>
+    </header>
+    <section aria-labelledby="zh">
+<h2 id="zh" class="sec-title">一、中文普通话 v2（纯中文独立微调 · 推荐 Epoch 6）</h2>
+<p class="sec-desc">基于 42 条精校纯中文语料 + 12 条多片段质心音色训练，盲测 val_loss 单调收敛无过拟合。</p>
+<article class="card">
+<div class="tag">中文盲测 · 轻松闲聊 (ZH2-04)</div>
+<h3>你要是周末没啥安排，咱们不如约个下午茶，找个清静地方好好聊聊。</h3>
+<div class="grid">
+<div class="cell real"><div class="cap">本人原声</div><audio controls preload="metadata" src="audio/zh04-real.mp3"></audio></div>
+<div class="cell "><div class="cap">微调前 (Epoch 0)</div><audio controls preload="metadata" src="audio/zh04-ep0.mp3"></audio></div>
+<div class="cell best"><div class="cap">⭐ 中文 v2 最佳 (Epoch 6)</div><audio controls preload="metadata" src="audio/zh04-ep6.mp3"></audio></div>
+</div>
+<button type="button" class="seq-btn" onclick="playSeq(this)">▶ 按顺序连听对比</button>
+</article>
+<article class="card">
+<div class="tag">中文盲测 · 反问上扬 (ZH2-12)</div>
+<h3>奇怪了，刚才明明还挺顺的，怎么一到最后一步反倒卡住了呢？</h3>
+<div class="grid">
+<div class="cell real"><div class="cap">本人原声</div><audio controls preload="metadata" src="audio/zh12-real.mp3"></audio></div>
+<div class="cell "><div class="cap">微调前 (Epoch 0)</div><audio controls preload="metadata" src="audio/zh12-ep0.mp3"></audio></div>
+<div class="cell best"><div class="cap">⭐ 中文 v2 最佳 (Epoch 6)</div><audio controls preload="metadata" src="audio/zh12-ep6.mp3"></audio></div>
+</div>
+<button type="button" class="seq-btn" onclick="playSeq(this)">▶ 按顺序连听对比</button>
+</article>
+<article class="card">
+<div class="tag">中文盲测 · 情绪强调 (ZH2-16)</div>
+<h3>太离谱了！两条街之外几乎一模一样的配置，报价居然直接差了将近三成。</h3>
+<div class="grid">
+<div class="cell real"><div class="cap">本人原声</div><audio controls preload="metadata" src="audio/zh16-real.mp3"></audio></div>
+<div class="cell "><div class="cap">微调前 (Epoch 0)</div><audio controls preload="metadata" src="audio/zh16-ep0.mp3"></audio></div>
+<div class="cell best"><div class="cap">⭐ 中文 v2 最佳 (Epoch 6)</div><audio controls preload="metadata" src="audio/zh16-ep6.mp3"></audio></div>
+</div>
+<button type="button" class="seq-btn" onclick="playSeq(this)">▶ 按顺序连听对比</button>
+</article>
+<article class="card">
+<div class="tag">中文全新实战文案 · 商业地产 (NOVEL-01)</div>
+<h3>很多人以为买商业地产就是躺着收租，其实真上手之后你会发现，前期把租约条款核对清楚，比什么都重要！</h3>
+<div class="grid">
+<div class="cell "><div class="cap">微调前 (Epoch 0)</div><audio controls preload="metadata" src="audio/zhn1-ep0.mp3"></audio></div>
+<div class="cell "><div class="cap">备选 (Epoch 5)</div><audio controls preload="metadata" src="audio/zhn1-ep5.mp3"></audio></div>
+<div class="cell best"><div class="cap">⭐ 中文 v2 最佳 (Epoch 6)</div><audio controls preload="metadata" src="audio/zhn1-ep6.mp3"></audio></div>
+</div>
+<button type="button" class="seq-btn" onclick="playSeq(this)">▶ 按顺序连听对比</button>
+</article>
+</section>
+<section aria-labelledby="en">
+<h2 id="en" class="sec-title">二、English v2（纯英文独立微调 · 推荐 Epoch 3 / 轻快备选 Epoch 2）</h2>
+<p class="sec-desc">基于 36 条精校纯英文语料 + 12 条多片段质心音色训练，早停听审锁定无停顿卡壳的最佳轮次。</p>
+<article class="card">
+<div class="tag">English Blind Test · Casual Chat (EN2-04)</div>
+<h3>If your weekend&#x27;s open, let&#x27;s grab lunch somewhere quiet and catch up properly.</h3>
+<div class="grid">
+<div class="cell real"><div class="cap">Real Voice</div><audio controls preload="metadata" src="audio/en04-real.mp3"></audio></div>
+<div class="cell "><div class="cap">Zero-shot (Epoch 0)</div><audio controls preload="metadata" src="audio/en04-ep0.mp3"></audio></div>
+<div class="cell "><div class="cap">Fast/Smooth (Epoch 2)</div><audio controls preload="metadata" src="audio/en04-ep2.mp3"></audio></div>
+<div class="cell best"><div class="cap">⭐ Best EN v2 (Epoch 3)</div><audio controls preload="metadata" src="audio/en04-ep3.mp3"></audio></div>
+</div>
+<button type="button" class="seq-btn" onclick="playSeq(this)">▶ 按顺序连听对比</button>
+</article>
+<article class="card">
+<div class="tag">English Blind Test · Question Inflection (EN2-12)</div>
+<h3>That&#x27;s weird, everything was running smoothly a minute ago, so why did it suddenly stall on the very last step?</h3>
+<div class="grid">
+<div class="cell real"><div class="cap">Real Voice</div><audio controls preload="metadata" src="audio/en12-real.mp3"></audio></div>
+<div class="cell "><div class="cap">Zero-shot (Epoch 0)</div><audio controls preload="metadata" src="audio/en12-ep0.mp3"></audio></div>
+<div class="cell "><div class="cap">Fast/Smooth (Epoch 2)</div><audio controls preload="metadata" src="audio/en12-ep2.mp3"></audio></div>
+<div class="cell best"><div class="cap">⭐ Best EN v2 (Epoch 3)</div><audio controls preload="metadata" src="audio/en12-ep3.mp3"></audio></div>
+</div>
+<button type="button" class="seq-btn" onclick="playSeq(this)">▶ 按顺序连听对比</button>
+</article>
+<article class="card">
+<div class="tag">English Blind Test · Surprise &amp; Emphasis (EN2-16)</div>
+<h3>Seriously? Two nearly identical properties just blocks apart, and the asking price was thirty percent higher on one of them!</h3>
+<div class="grid">
+<div class="cell real"><div class="cap">Real Voice</div><audio controls preload="metadata" src="audio/en16-real.mp3"></audio></div>
+<div class="cell "><div class="cap">Zero-shot (Epoch 0)</div><audio controls preload="metadata" src="audio/en16-ep0.mp3"></audio></div>
+<div class="cell "><div class="cap">Fast/Smooth (Epoch 2)</div><audio controls preload="metadata" src="audio/en16-ep2.mp3"></audio></div>
+<div class="cell best"><div class="cap">⭐ Best EN v2 (Epoch 3)</div><audio controls preload="metadata" src="audio/en16-ep3.mp3"></audio></div>
+</div>
+<button type="button" class="seq-btn" onclick="playSeq(this)">▶ 按顺序连听对比</button>
+</article>
+<article class="card">
+<div class="tag">English Novel Script · Commercial Real Estate (NOVEL-01)</div>
+<h3>A lot of investors think a triple-net lease is completely hands-off, until the roof leaks or a national tenant takes months to reimburse insurance.</h3>
+<div class="grid">
+<div class="cell "><div class="cap">Zero-shot (Epoch 0)</div><audio controls preload="metadata" src="audio/enn1-ep0.mp3"></audio></div>
+<div class="cell "><div class="cap">Fast/Smooth (Epoch 2)</div><audio controls preload="metadata" src="audio/enn1-ep2.mp3"></audio></div>
+<div class="cell best"><div class="cap">⭐ Best EN v2 (Epoch 3)</div><audio controls preload="metadata" src="audio/enn1-ep3.mp3"></audio></div>
+</div>
+<button type="button" class="seq-btn" onclick="playSeq(this)">▶ 按顺序连听对比</button>
+</article>
+</section>
+  </main>
+  <script>
+    const players = Array.from(document.querySelectorAll('audio'));
+    function stopAll(except) {
+      for (const a of players) {
+        if (a !== except) { a.pause(); a.onended = null; }
+      }
+    }
+    players.forEach(a => a.addEventListener('play', () => stopAll(a)));
+    function playSeq(btn) {
+      stopAll();
+      const list = Array.from(btn.parentElement.querySelectorAll('audio'));
+      function step(i) {
+        if (i >= list.length) return;
+        const a = list[i];
+        a.currentTime = 0;
+        a.onended = () => step(i + 1);
+        a.play();
+      }
+      step(0);
+    }
+  </script>
+</body>
+</html>
